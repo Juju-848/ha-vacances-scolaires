@@ -20,4 +20,4 @@ content: |
   | {{ v.nom }} | {{ jour(v.debut) }} | {{ jour(v.rentree) }} |
   {% endfor %}
 
-  <sub>Académie {{ state_attr(p, 'academie') }} – {{ state_attr(p, 'zone') }}</sub>
+  <sub>{{ state_attr(p, 'zone') }} – calendrier officiel de l'Éducation nationale</sub>

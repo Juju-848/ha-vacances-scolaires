@@ -14,19 +14,28 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .const import API_URL, CONF_ACADEMIE, DOMAIN, HISTORIQUE_JOURS, UPDATE_INTERVAL
-from .parse import Vacances, a_venir, en_cours, parse_academies, parse_records
+from .const import API_URL, CONF_ZONE, DOMAIN, HISTORIQUE_JOURS, UPDATE_INTERVAL
+from .parse import Vacances, a_venir, en_cours, parse_records, parse_zones
 
 _LOGGER = logging.getLogger(__name__)
 TIMEOUT = aiohttp.ClientTimeout(total=30)
 
 
-async def async_fetch_vacances(hass: HomeAssistant, academie: str) -> list[Vacances]:
-    """Télécharge les vacances d'une académie (depuis un peu plus d'un an)."""
+CHAMPS = "description,population,start_date,end_date,annee_scolaire,zones"
+
+
+async def async_fetch_vacances(hass: HomeAssistant, zone: str) -> list[Vacances]:
+    """Télécharge les vacances d'une zone (depuis un peu plus d'un an).
+
+    Chaque académie de la zone a sa ligne : le regroupement côté serveur
+    ne renvoie qu'une ligne par période.
+    """
     depuis = dt_util.now().date() - timedelta(days=HISTORIQUE_JOURS)
     params = {
-        "refine": f'location:"{academie}"',
+        "refine": f'zones:"{zone}"',
         "where": f"end_date >= date'{depuis.isoformat()}'",
+        "select": CHAMPS,
+        "group_by": CHAMPS,
         "order_by": "start_date",
         "limit": "100",
     }
@@ -37,13 +46,19 @@ async def async_fetch_vacances(hass: HomeAssistant, academie: str) -> list[Vacan
     return parse_records(data.get("results") or [], dt_util.get_default_time_zone())
 
 
-async def async_fetch_academies(hass: HomeAssistant) -> list[str]:
-    params = {"select": "location", "group_by": "location", "limit": "100"}
+async def async_fetch_zones(hass: HomeAssistant) -> dict[str, list[str]]:
+    depuis = dt_util.now().date() - timedelta(days=HISTORIQUE_JOURS)
+    params = {
+        "select": "zones,location",
+        "group_by": "zones,location",
+        "where": f"end_date >= date'{depuis.isoformat()}'",
+        "limit": "100",
+    }
     session = async_get_clientsession(hass)
     async with session.get(API_URL, params=params, timeout=TIMEOUT) as resp:
         resp.raise_for_status()
         data = await resp.json()
-    return parse_academies(data.get("results") or [])
+    return parse_zones(data.get("results") or [])
 
 
 class VacancesCoordinator(DataUpdateCoordinator[list[Vacances]]):
@@ -57,11 +72,11 @@ class VacancesCoordinator(DataUpdateCoordinator[list[Vacances]]):
             name=DOMAIN,
             update_interval=UPDATE_INTERVAL,
         )
-        self.academie: str = entry.data[CONF_ACADEMIE]
+        self.zone: str = entry.data[CONF_ZONE]
 
     async def _async_update_data(self) -> list[Vacances]:
         try:
-            vacances = await async_fetch_vacances(self.hass, self.academie)
+            vacances = await async_fetch_vacances(self.hass, self.zone)
         except (aiohttp.ClientError, TimeoutError, ValueError) as err:
             if self.data:
                 # Le calendrier change rarement : on garde les dates déjà connues.
@@ -71,7 +86,7 @@ class VacancesCoordinator(DataUpdateCoordinator[list[Vacances]]):
         if not vacances:
             if self.data:
                 return self.data
-            raise UpdateFailed(f"Aucune vacance trouvée pour l'académie {self.academie}")
+            raise UpdateFailed(f"Aucune vacance trouvée pour la zone {self.zone}")
         return vacances
 
     # Calculs du jour, utilisés par les entités.
@@ -89,5 +104,4 @@ class VacancesCoordinator(DataUpdateCoordinator[list[Vacances]]):
         return next(iter(self.a_venir()), None)
 
     def infos(self) -> dict[str, Any]:
-        zone = next((v.zone for v in self.data or [] if v.zone), None)
-        return {"academie": self.academie, "zone": zone}
+        return {"zone": self.zone}

@@ -101,6 +101,14 @@ def a_venir(vacances: list[Vacances], jour: date) -> list[Vacances]:
     return [v for v in vacances if v.debut > jour]
 
 
-def parse_academies(records: list[dict[str, Any]]) -> list[str]:
-    noms = {str(r.get("location")).strip() for r in records if r.get("location")}
-    return sorted(noms, key=lambda s: s.casefold())
+def parse_zones(records: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """{zone: [académies]} : zones A, B, C d'abord, puis Corse et outre-mer."""
+    zones: dict[str, set[str]] = {}
+    for r in records:
+        zone, academie = r.get("zones"), r.get("location")
+        if zone:
+            zones.setdefault(str(zone).strip(), set())
+            if academie:
+                zones[str(zone).strip()].add(str(academie).strip())
+    ordre = sorted(zones, key=lambda z: (not z.startswith("Zone "), z.casefold()))
+    return {z: sorted(zones[z], key=str.casefold) for z in ordre}

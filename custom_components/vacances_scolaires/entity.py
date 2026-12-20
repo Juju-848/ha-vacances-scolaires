@@ -21,7 +21,7 @@ class VacancesEntity(CoordinatorEntity[VacancesCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.data.get(CONF_NOM, DEFAULT_NOM),
-            model=f"Académie {coordinator.academie}",
+            model=coordinator.zone,
             manufacturer="Éducation nationale",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://www.education.gouv.fr/calendrier-scolaire-100148",

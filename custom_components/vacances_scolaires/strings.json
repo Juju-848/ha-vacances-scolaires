@@ -3,14 +3,14 @@
     "step": {
       "user": {
         "title": "Vacances scolaires",
-        "description": "Choisis ton académie. Le nom sert de préfixe aux entités (ex. binary_sensor.vacances_scolaires_en_cours) : change-le si tu ajoutes une 2ᵉ académie.",
-        "data": { "academie": "Académie", "nom": "Nom" }
+        "description": "Choisis ta zone (les académies de chaque zone sont indiquées). Le nom sert de préfixe aux entités (ex. binary_sensor.vacances_scolaires_en_cours) : change-le si tu ajoutes une 2ᵉ zone.",
+        "data": { "zone": "Zone", "nom": "Nom" }
       }
     },
     "error": {
       "cannot_connect": "Impossible de joindre data.education.gouv.fr. Réessaie plus tard.",
-      "no_data": "Aucune date de vacances trouvée pour cette académie."
+      "no_data": "Aucune date de vacances trouvée pour cette zone."
     },
-    "abort": { "already_configured": "Cette académie est déjà configurée." }
+    "abort": { "already_configured": "Cette zone est déjà configurée." }
   }
 }

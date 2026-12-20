@@ -4,10 +4,10 @@ from datetime import timedelta
 
 DOMAIN = "vacances_scolaires"
 
-CONF_ACADEMIE = "academie"
+CONF_ZONE = "zone"
 CONF_NOM = "nom"
 
-DEFAULT_ACADEMIE = "Orléans-Tours"
+DEFAULT_ZONE = "Zone B"
 DEFAULT_NOM = "Vacances scolaires"
 
 API_URL = (
@@ -20,11 +20,11 @@ UPDATE_INTERVAL = timedelta(hours=12)
 # Vacances déjà terminées gardées pour l'historique du calendrier.
 HISTORIQUE_JOURS = 400
 
-# Utilisée si la liste des académies ne peut pas être lue sur l'API.
-ACADEMIES_SECOURS = [
-    "Aix-Marseille", "Amiens", "Besançon", "Bordeaux", "Clermont-Ferrand",
-    "Corse", "Créteil", "Dijon", "Grenoble", "Lille", "Limoges", "Lyon",
-    "Montpellier", "Nancy-Metz", "Nantes", "Nice", "Normandie",
-    "Orléans-Tours", "Paris", "Poitiers", "Reims", "Rennes", "Strasbourg",
-    "Toulouse", "Versailles",
-]
+# Utilisée si la liste des zones ne peut pas être lue sur l'API.
+ZONES_SECOURS: dict[str, list[str]] = {
+    "Zone A": ["Besançon", "Bordeaux", "Clermont-Ferrand", "Dijon", "Grenoble", "Limoges", "Lyon", "Poitiers"],
+    "Zone B": ["Aix-Marseille", "Amiens", "Lille", "Nancy-Metz", "Nantes", "Nice", "Normandie",
+               "Orléans-Tours", "Reims", "Rennes", "Strasbourg"],
+    "Zone C": ["Créteil", "Montpellier", "Paris", "Toulouse", "Versailles"],
+    "Corse": ["Corse"],
+}

@@ -4,10 +4,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
-from samples import ACADEMIES, RECORDS  # noqa: E402
+from samples import RECORDS, ZONES  # noqa: E402
 
 from custom_components.vacances_scolaires.parse import (  # noqa: E402
-    a_venir, en_cours, parse_academies, parse_records,
+    a_venir, en_cours, parse_records, parse_zones,
 )
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -38,5 +38,8 @@ def test_en_cours_et_a_venir():
     assert a_venir(vac, date(2026, 12, 20))[0].nom == "Vacances d'Hiver"
 
 
-def test_academies():
-    assert parse_academies(ACADEMIES) == ["Aix-Marseille", "Lyon", "Orléans-Tours"]
+def test_zones():
+    assert parse_zones(ZONES) == {
+        "Zone A": ["Lyon"], "Zone B": ["Orléans-Tours", "Rennes"],
+        "Corse": ["Corse"], "Martinique": ["Martinique"],
+    }

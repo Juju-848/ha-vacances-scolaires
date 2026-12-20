@@ -3,14 +3,14 @@
     "step": {
       "user": {
         "title": "School holidays (France)",
-        "description": "Pick your académie. The name is used as the entity prefix (e.g. binary_sensor.vacances_scolaires_en_cours): change it if you add a second académie.",
-        "data": { "academie": "Académie", "nom": "Name" }
+        "description": "Pick your zone (each zone lists its académies). The name is used as the entity prefix (e.g. binary_sensor.vacances_scolaires_en_cours): change it if you add a second zone.",
+        "data": { "zone": "Zone", "nom": "Name" }
       }
     },
     "error": {
       "cannot_connect": "Cannot reach data.education.gouv.fr. Try again later.",
-      "no_data": "No holiday dates found for this académie."
+      "no_data": "No holiday dates found for this zone."
     },
-    "abort": { "already_configured": "This académie is already configured." }
+    "abort": { "already_configured": "This zone is already configured." }
   }
 }

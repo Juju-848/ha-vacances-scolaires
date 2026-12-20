@@ -21,4 +21,8 @@ RECORDS = [
     rec("Début des Vacances d'Été", "2028-07-03T22:00:00+00:00", "2028-07-03T22:00:00+00:00", "-", "2027-2028"),
 ]
 
-ACADEMIES = [{"location": "Lyon"}, {"location": "Orléans-Tours"}, {"location": "Aix-Marseille"}]
+ZONES = [
+    {"zones": "Zone B", "location": "Rennes"}, {"zones": "Martinique", "location": "Martinique"},
+    {"zones": "Zone A", "location": "Lyon"}, {"zones": "Zone B", "location": "Orléans-Tours"},
+    {"zones": "Corse", "location": "Corse"},
+]

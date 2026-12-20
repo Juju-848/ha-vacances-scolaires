@@ -34,10 +34,9 @@ class VacancesCalendar(VacancesEntity, CalendarEntity):
             end=vac.rentree,  # date de fin exclusive : la rentrée n'est pas incluse
             summary=vac.nom,
             description=(
-                f"Académie {self.coordinator.academie} – "
-                f"reprise des cours le {vac.rentree.strftime('%d/%m/%Y')}"
+                f"{self.coordinator.zone} – reprise des cours le {vac.rentree.strftime('%d/%m/%Y')}"
             ),
-            uid=f"{self.coordinator.academie}-{vac.annee_scolaire}-{vac.nom}",
+            uid=f"{self.coordinator.zone}-{vac.annee_scolaire}-{vac.nom}",
         )
 
     @property
