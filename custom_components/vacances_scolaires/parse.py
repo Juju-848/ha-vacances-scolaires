@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import date, datetime, tzinfo
+from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta, tzinfo
 from typing import Any
 
 # « - » = toute la population, « Élèves » = date propre aux élèves.
@@ -23,7 +23,7 @@ class Vacances:
 
     @property
     def dernier_jour(self) -> date:
-        return date.fromordinal(self.rentree.toordinal() - 1)
+        return self.rentree - timedelta(days=1)
 
     @property
     def duree_jours(self) -> int:
@@ -68,6 +68,10 @@ def parse_records(records: list[dict[str, Any]], tz: tzinfo) -> list[Vacances]:
         debut, fin = _dt(rec.get("start_date")), _dt(rec.get("end_date"))
         if not nom or debut is None or fin is None:
             continue
+        if nom.casefold().startswith("début des"):
+            # Seule la date de début est connue (années lointaines) : ignorée
+            # jusqu'à ce que le ministère publie la période complète.
+            continue
         vac = Vacances(
             nom=nom,
             debut=_local_date(debut, tz),
@@ -75,8 +79,11 @@ def parse_records(records: list[dict[str, Any]], tz: tzinfo) -> list[Vacances]:
             annee_scolaire=str(rec.get("annee_scolaire") or ""),
             zone=str(rec.get("zones") or ""),
         )
-        if vac.rentree <= vac.debut:
+        if vac.rentree < vac.debut:
             continue
+        if vac.rentree == vac.debut:
+            # Pont publié avec début = fin : un seul jour sans cours.
+            vac = replace(vac, rentree=vac.debut + timedelta(days=1))
         key = (vac.annee_scolaire, vac.nom)
         eleves = population == "Élèves"
         # En cas de doublon, la date « Élèves » l'emporte sur la date générale.

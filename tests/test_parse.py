@@ -25,6 +25,8 @@ def test_parse_dedoublonne_et_convertit():
     assert noel.debut == date(2026, 12, 19) and noel.rentree == date(2027, 1, 4)
     assert noel.dernier_jour == date(2027, 1, 3) and noel.duree_jours == 16
     assert noel.zone == "Zone B"
+    pont = vac[-1]
+    assert (pont.debut, pont.rentree, pont.duree_jours) == (date(2027, 5, 7), date(2027, 5, 8), 1)
 
 
 def test_en_cours_et_a_venir():

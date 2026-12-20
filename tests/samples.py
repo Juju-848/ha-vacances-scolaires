@@ -16,8 +16,9 @@ RECORDS = [
     rec("Vacances de Noël", "2026-12-18T23:00:00+00:00", "2027-01-03T23:00:00+00:00"),  # doublon
     rec("Vacances d'Hiver", "2027-02-12T23:00:00+00:00", "2027-02-28T23:00:00+00:00"),
     rec("Vacances de Printemps", "2027-04-09T22:00:00+00:00", "2027-04-25T22:00:00+00:00"),
-    rec("Pont de l'Ascension", "2027-05-05T22:00:00+00:00", "2027-05-09T22:00:00+00:00"),
+    rec("Pont de l'Ascension", "2027-05-06T22:00:00+00:00", "2027-05-06T22:00:00+00:00"),  # tel que publié
     rec("Vacances d'Été", "2027-07-02T22:00:00+00:00", None, "-"),  # date de fin manquante
+    rec("Début des Vacances d'Été", "2028-07-03T22:00:00+00:00", "2028-07-03T22:00:00+00:00", "-", "2027-2028"),
 ]
 
 ACADEMIES = [{"location": "Lyon"}, {"location": "Orléans-Tours"}, {"location": "Aix-Marseille"}]

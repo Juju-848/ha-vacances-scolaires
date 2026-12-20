@@ -34,6 +34,7 @@ Copie le dossier `custom_components/vacances_scolaires` dans `/config/custom_com
 ### Bon à savoir
 - Les dates suivent la règle officielle : les vacances commencent **après la classe** (le samedi) et se terminent la veille de la **rentrée** (le lundi). Le jour de rentrée n'est pas compté comme jour de vacances.
 - Le « Pont de l'Ascension » est inclus quand il figure au calendrier.
+- Pour les années lointaines, le ministère ne publie parfois que le « Début des Vacances d'Été » : cette ligne est ignorée jusqu'à la publication des dates complètes.
 - Les dates « Élèves » sont utilisées ; celles réservées aux enseignants sont ignorées.
 - Mise à jour toutes les 12 h, et recalcul des états chaque nuit à minuit. Si le site est injoignable, les dates déjà connues sont conservées.
 
