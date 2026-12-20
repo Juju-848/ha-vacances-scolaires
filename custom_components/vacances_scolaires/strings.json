@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vacances scolaires",
+        "description": "Choisis ton académie. Le nom sert de préfixe aux entités (ex. binary_sensor.vacances_scolaires_en_cours) : change-le si tu ajoutes une 2ᵉ académie.",
+        "data": { "academie": "Académie", "nom": "Nom" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre data.education.gouv.fr. Réessaie plus tard.",
+      "no_data": "Aucune date de vacances trouvée pour cette académie."
+    },
+    "abort": { "already_configured": "Cette académie est déjà configurée." }
+  }
+}

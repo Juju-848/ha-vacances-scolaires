@@ -1,0 +1,23 @@
+# Carte Markdown native : Modifier le tableau de bord → Ajouter une carte → Manuel, puis coller.
+type: markdown
+title: Vacances scolaires
+content: |
+  {% set p = 'sensor.vacances_scolaires_prochaines_vacances' %}
+  {% set enc = 'binary_sensor.vacances_scolaires_en_cours' %}
+  {% set mois = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'] %}
+  {% macro jour(d) %}{% set d = as_datetime(d) %}{{ d.day }} {{ mois[d.month - 1] }}{% endmacro %}
+  {% if is_state(enc, 'on') %}
+  ## 🏖️ {{ state_attr(enc, 'vacances') }}
+  Rentrée le **{{ jour(state_attr(enc, 'rentree')) }}** (dans {{ state_attr(enc, 'jours_avant_rentree') }} j)
+  {% elif states(p) not in ['unknown', 'unavailable'] %}
+  ## 🎒 {{ states(p) }} dans {{ state_attr(p, 'jours_avant') }} j
+  Du {{ jour(state_attr(p, 'debut')) }} au {{ jour(state_attr(p, 'fin')) }}
+  {% endif %}
+
+  | Vacances | Début | Rentrée |
+  |:--|:--:|:--:|
+  {% for v in (state_attr(p, 'a_venir') or [])[:6] -%}
+  | {{ v.nom }} | {{ jour(v.debut) }} | {{ jour(v.rentree) }} |
+  {% endfor %}
+
+  <sub>Académie {{ state_attr(p, 'academie') }} – {{ state_attr(p, 'zone') }}</sub>
