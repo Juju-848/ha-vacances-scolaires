@@ -40,9 +40,27 @@ Copie le dossier `custom_components/vacances_scolaires` dans `/config/custom_com
 - Les dates « Élèves » sont utilisées ; celles réservées aux enseignants sont ignorées.
 - Mise à jour toutes les 12 h, et recalcul des états chaque nuit à minuit. Si le site est injoignable, les dates déjà connues sont conservées.
 
-## Exemple de carte
+## Carte du tableau de bord
 
-<img src="docs/apercu_carte.png" width="460" alt="Aperçu de la carte">
+<img src="docs/apercu_carte.png" width="700" alt="Aperçu de la carte pendant les vacances et en période scolaire">
+
+La carte est fournie avec l'intégration (à partir de la version 0.1.1), il n'y a aucune ressource à ajouter. Elle affiche l'état du moment (vacances ou école), le compte à rebours et les prochaines vacances. Un clic déplie les suivantes.
+
+**Modifier le tableau de bord → Ajouter une carte → « Vacances scolaires »**, ou en manuel :
+
+```yaml
+type: custom:vacances-scolaires-card
+```
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| `entity` | `sensor.vacances_scolaires_prochaines_vacances` | capteur de la zone à afficher |
+| `a_venir` | `replie` | vacances suivantes : `replie`, `deplie` ou `masque` |
+| `nombre` | `6` | nombre de vacances suivantes |
+
+Si la carte n'apparaît pas après une mise à jour, recharge la page (Ctrl + F5) ou vide le cache de l'application mobile.
+
+### Variante Markdown
 
 Carte **Markdown native** (rien à installer) : pendant les vacances elle affiche la date de rentrée, sinon le compte à rebours avant les prochaines vacances, puis les 6 périodes suivantes. **Modifier le tableau de bord → Ajouter une carte → Manuel**, puis colle :
 

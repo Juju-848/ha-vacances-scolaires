@@ -1,0 +1,7 @@
+# Carte « Vacances scolaires » (installée par l'intégration, rien à ajouter).
+# Modifier le tableau de bord → Ajouter une carte → cherche « Vacances », ou Manuel puis colle :
+type: custom:vacances-scolaires-card
+# Options (toutes facultatives, aussi réglables dans l'éditeur visuel) :
+# entity: sensor.vacances_scolaires_prochaines_vacances   # autre zone : sensor.vacances_zone_a_prochaines_vacances
+# a_venir: replie     # vacances suivantes au départ : replie, deplie ou masque
+# nombre: 6           # nombre de vacances suivantes

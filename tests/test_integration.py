@@ -116,3 +116,12 @@ async def test_config_flow_sans_donnees(hass: HomeAssistant, aioclient_mock):
     result = await hass.config_entries.flow.async_init("vacances_scolaires", context={"source": config_entries.SOURCE_USER})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"zone": "Martinique", "nom": "X"})
     assert result["type"] is FlowResultType.FORM and result["errors"] == {"zone": "no_data"}
+
+
+async def test_carte_servie(hass: HomeAssistant, aioclient_mock, hass_client_no_auth):
+    await _setup(hass, aioclient_mock)
+    client = await hass_client_no_auth()
+    resp = await client.get("/vacances_scolaires/vacances-scolaires-card.js")
+    assert resp.status == 200
+    assert "vacances-scolaires-card" in await resp.text()
+    assert any("vacances-scolaires-card.js?v=" in url for url in hass.data["frontend_extra_module_url"].urls)
